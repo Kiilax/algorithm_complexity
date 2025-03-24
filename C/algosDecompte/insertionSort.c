@@ -50,39 +50,80 @@ void resetCounters()
     compareCount = 0;
 }
 
+// Fonction pour enregistrer les résultats dans un fichier CSV
+void saveToCSV(const char *filename, size_t taille, size_t readCount, size_t writeCount, size_t compareCount)
+{
+    FILE *file = fopen(filename, "a");
+
+    if (file == NULL)
+    {
+        perror("Erreur lors de l'ouverture du fichier");
+        return;
+    }
+
+    fprintf(file, "%ld,%ld,%ld,%ld\n", taille, readCount, writeCount, compareCount);
+    fclose(file);
+}
+
+// Fonction pour initialiser les fichiers CSV avec les en-têtes
+void initCSV(const char *filename)
+{
+    FILE *file = fopen(filename, "w");
+    if (file != NULL)
+    {
+        fprintf(file, "Taille,ReadCount,WriteCount,CompareCount\n");
+        fclose(file);
+    }
+}
+
 int main(int argc, char *argv[])
 {
+    srand(time(NULL)); // Initialisation de la graine aléatoire
+
     size_t taille = 10;
 
-    for (int i = 0; i < 10; i++)
+    // Initialisation des fichiers CSV
+    initCSV("data/insertionSort_uniform.csv");
+    initCSV("data/insertionSort_sorted.csv");
+    initCSV("data/insertionSort_constant.csv");
+
+    for (int i = 0; i < 1000; i++)
     {
         size_t *tab = malloc(taille * sizeof(size_t));
 
-        for (size_t i = 0; i < taille; i++)
+        // --- 1️⃣ TABLEAUX UNIFORMES (ALÉATOIRES) ---
+        for (size_t j = 0; j < taille; j++)
         {
-            tab[i] = rand() % 100;
-            // printf("%ld ", tab[i]);
+            tab[j] = rand() % 100;
         }
-        // printf("\n");
-
         insertionSort(tab, taille);
-        printf("Tri d'un tableau de taille %ld...\n\n", taille);
+        saveToCSV("data/insertionSort_uniform.csv", taille, readCount, writeCount, compareCount);
+        resetCounters();
 
-        // for (size_t i = 0; i < taille; i++)
-        // {
-        //     printf("%ld ", tab[i]);
-        // }
-        // printf("\n");
+        // --- 2️⃣ TABLEAUX TRIÉS ---
+        for (size_t j = 0; j < taille; j++)
+        {
+            tab[j] = j; // Valeurs croissantes
+        }
+        insertionSort(tab, taille);
+        saveToCSV("data/insertionSort_sorted.csv", taille, readCount, writeCount, compareCount);
+        resetCounters();
 
-        printf("Compteur de lecture : %ld\n", readCount);
-        printf("Compteur d'écriture : %ld\n", writeCount);
-        printf("Compteur de comparaison : %ld\n\n", compareCount);
+        // --- 3️⃣ TABLEAUX CONSTANTS ---
+        size_t value = rand() % 100; // Valeur unique pour tout le tableau
+        for (size_t j = 0; j < taille; j++)
+        {
+            tab[j] = value;
+        }
+        insertionSort(tab, taille);
+        saveToCSV("data/insertionSort_constant.csv", taille, readCount, writeCount, compareCount);
+        resetCounters();
 
         free(tab);
-
-        resetCounters();
         taille += 10;
     }
+
+    printf("Tests terminés, fichiers CSV générés !\n");
 
     return 0;
 }
