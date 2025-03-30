@@ -45,7 +45,7 @@ void generate_random_array(size_t *array, size_t size)
 {
     for (size_t i = 0; i < size; i++)
     {
-        array[i] = rand() % 100; // Generates numbers between 0 and 99
+        array[i] = rand();
     }
 }
 

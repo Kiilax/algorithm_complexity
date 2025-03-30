@@ -1,9 +1,10 @@
 .vscode
-C/algos/bin/
-C/algosDecompte/bin/
 *.o
 *.a
 *.so
 *.exe
 *.out
 *.dll
+
+node_modules
+package-lock.json

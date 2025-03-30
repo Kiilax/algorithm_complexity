@@ -22,8 +22,7 @@ int main(int argc, char *argv[])
         insertion_sort(array, size);
         break;
     case 'q':
-
-        quick_sort(array, size);
+        quick_sort_3way(array, size);
         break;
     case 'm':
         merge_sort(array, size);

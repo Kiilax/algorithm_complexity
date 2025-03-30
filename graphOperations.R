@@ -1,17 +1,13 @@
-# Load required packages
-if (!require(ggplot2)) {
-  install.packages("ggplot2", dependencies = TRUE, lib="~/R/library")
-}
-if (!require(gridExtra)) {
-  install.packages("gridExtra", dependencies = TRUE, lib="~/R/library")
-}
-if (!require(patchwork)) {
-  install.packages("patchwork", dependencies = TRUE, lib="~/R/library")
-}
+
+if (!require(ggplot2)) install.packages("ggplot2")
+if (!require(gridExtra)) install.packages("gridExtra")
+if (!require(dplyr)) install.packages("dplyr")
+if (!require(patchwork)) install.packages("patchwork")
 
 library(ggplot2)
 library(gridExtra)
 library(patchwork)
+library(dplyr)
   
 generate_combined_plot <- function() {
   # Load all three datasets
@@ -117,10 +113,87 @@ generate_plot <- function(filename, title, output_pdf) {
   ggsave(output_pdf, plot, width = 8, height = 6)
 }
 
+generate_performance_plots <- function(lang) {
+  # Load required packages
+
+  
+  library(ggplot2)
+  library(dplyr)
+  library(patchwork)
+  
+  # Read data files
+  insertion <- read.csv(paste0("./mesures/",lang,"/i.csv")) %>% mutate(Algorithm = "Insertion Sort")
+  merge <- read.csv(paste0("./mesures/",lang,"/m.csv")) %>% mutate(Algorithm = "Merge Sort")
+  quick <- read.csv(paste0("./mesures/",lang,"/q.csv")) %>% mutate(Algorithm = "Quick Sort")
+  
+  # Combine all data
+  all_data <- bind_rows(insertion, merge, quick)
+  
+  # Define color palette for order types
+  order_colors <- c("sorted" = "#1f77b4", 
+                   "random" = "#ff7f0e", 
+                   "reverse" = "#2ca02c",
+                   "constant" = "#d62728")
+  
+  # Create a list to store plots
+  plot_list <- list()
+  
+  # Generate plots for each algorithm
+  for (algo in c("Insertion Sort", "Merge Sort", "Quick Sort")) {
+    algo_data <- all_data %>% filter(Algorithm == algo)
+    
+    # Time plot
+    time_plot <- ggplot(algo_data, aes(x = size, y = time, color = order)) +
+      geom_point(size = 2, alpha = 0.7) +
+      geom_smooth(se = FALSE, method = "loess", linewidth = 1) +
+      scale_color_manual(values = order_colors) +
+      labs(title = paste(algo, "Time Performance"),
+           x = "Array Size",
+           y = "Time (seconds)",
+           color = "Order Type") +
+      theme_minimal() +
+      theme(legend.position = "bottom",
+            plot.title = element_text(size = 10))
+    
+    # Memory plot
+    memory_plot <- ggplot(algo_data, aes(x = size, y = memory, color = order)) +
+      geom_point(size = 2, alpha = 0.7) +
+      geom_smooth(se = FALSE, method = "loess", linewidth = 1) +
+      scale_color_manual(values = order_colors) +
+      labs(title = paste(algo, "Memory Usage"),
+           x = "Array Size",
+           y = "Memory (KB)",
+           color = "Order Type") +
+      theme_minimal() +
+      theme(legend.position = "bottom",
+            plot.title = element_text(size = 10))
+    
+    # Combine time and memory plots
+    plot_list[[algo]] <- time_plot + memory_plot + plot_layout(ncol = 2)
+  }
+  
+  # Combine all plots vertically
+  final_plot <- wrap_plots(plot_list, nrow = 3) + 
+    plot_layout(guides = "collect") &
+    theme(legend.position = "bottom")
+  
+  # Save the plot
+  ggsave(paste0("performance_comparison_", lang, ".png"), final_plot, 
+       width = 12, height = 15, dpi = 600)
+  
+  print("Performance comparison plot generated successfully!")
+}
+
+# Run the function
+
 # Générer les graphiques pour les trois types de tableaux
-generate_plot("./mesures/complexity/quickSort_operations_random.csv", "Nb d'opérations du tri par quick (tableaux constants)", "graphs/quickSort_operations_random.pdf")
-generate_plot("./mesures/complexity/mergeSort_operations_random.csv", "Nb d'opérations du tri par merge (tableaux constants)", "graphs/mergeSort_operations_random.pdf")
-generate_plot("./mesures/complexity/insertionSort_operations_random.csv", "Nb d'opérations du tri par insertion (tableaux constants)", "graphs/insertionSort_operations_random.pdf")
+# generate_plot("./mesures/complexity/quickSort_operations_random.csv", "Nb d'opérations du tri par quick (tableaux constants)", "graphs/quickSort_operations_random.pdf")
+# generate_plot("./mesures/complexity/mergeSort_operations_random.csv", "Nb d'opérations du tri par merge (tableaux constants)", "graphs/mergeSort_operations_random.pdf")
+# generate_plot("./mesures/complexity/insertionSort_operations_random.csv", "Nb d'opérations du tri par insertion (tableaux constants)", "graphs/insertionSort_operations_random.pdf")
 
 # Generate the combined plot
-generate_combined_plot()
+# generate_combined_plot()
+langs <- c("c","typescript")
+for (lang in langs) {
+  generate_performance_plots(lang)
+}

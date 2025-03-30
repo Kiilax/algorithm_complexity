@@ -1,12 +1,9 @@
 #!/usr/bin/python3
 import subprocess
-import random
 import csv
-import os
 from pathlib import Path
 
-
-orders = ['sorted','random', 'reverse']
+orders = ['sorted','random', 'reverse','constant']
 
 def time_command(command):
     """
@@ -28,50 +25,53 @@ def generate_test_cases(algo):
     """Generate test cases with different sizes based on algorithm"""
     
     if algo == 'i':  # Insertion sort
-        # 20 values between 1,000 and 100,000
         sizes = [int(x) for x in range(1000, 100001, (100000-1000)//19)]
-    else:  # Merge and Quick sort
-        # 20 values between 100,000 and 1,000,000
+    else: 
         sizes = [int(x) for x in range(100000, 1000001, (1000000-100000)//19)]
     
     return sizes
 
-def run_tests(algo):
+def run_tests(algo, cmd,lang):
     """
     Run tests for a specific algorithm and save results to CSV
     :param algo: algorithm to test (i, m, q for insertion, merge, quick)
     """
     sizes = generate_test_cases(algo)
-    output_dir = Path("mesures/c")
+    output_dir = Path("mesures")
     output_dir.mkdir(parents=True, exist_ok=True)
     
-    csv_file = output_dir / f"{algo}.csv"
+    csv_file = output_dir / f"{lang}/{algo}.csv"
     with open(csv_file, 'w', newline='') as f:
         writer = csv.writer(f)
         writer.writerow(['size', 'order', 'time', 'memory'])
         
         for order in orders:
             for size in sizes:
-                command = f"./C/bin/main {algo} {order} {size}"
+                command = f"{cmd} {algo} {order} {size}"
                 print(f"Running: {command}")
                 
                 try:
                     time, memory = time_command(command)
                     writer.writerow([size, order, time, memory])
-                    f.flush()  # Ensure data is written after each test
+                    f.flush() 
                 except Exception as e:
                     print(f"Error running {command}: {e}")
 
 def main():
+    commands ={
+        "typescript" : "node ./typescript/src/index.js",
+        "c" : "./C/bin/main",
+    }
     algorithms = {
-        'q': 'quick_sort',
         'm': 'merge_sort',
-        'i': 'insertion_sort'
+        'i': 'insertion_sort',
+        'q': 'quick_sort'
     }
     
-    for algo_code, algo_name in algorithms.items():
-        print(f"\nTesting {algo_name}...")
-        run_tests(algo_code)
+    for lang, cmd in commands.items():
+        for algo, algo_name in algorithms.items():
+            print(f"Running tests for {algo_name} in {lang}")
+            run_tests(algo, cmd, lang)
 
 if __name__ == "__main__":
     main()

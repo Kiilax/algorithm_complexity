@@ -80,3 +80,50 @@ size_t partition_count(size_t *array, size_t firstIndex, size_t lastIndex, Opera
 
     return i;
 }
+
+void quick_sort_3way(size_t *array, size_t size)
+{
+    shuffle(array, size);
+    quickSort_3way(array, 0, size);
+}
+
+void quickSort_3way(size_t *array, size_t firstIndex, size_t lastIndex)
+{
+    if (firstIndex >= lastIndex)
+        return;
+
+    size_t lt = firstIndex;
+    size_t gt = lastIndex - 1;
+    size_t i = firstIndex;
+    size_t pivot = array[firstIndex]; // Using first element as pivot
+
+    while (i <= gt)
+    {
+        if (array[i] < pivot)
+        {
+            // Swap with lt and move both pointers
+            size_t temp = array[lt];
+            array[lt] = array[i];
+            array[i] = temp;
+            lt++;
+            i++;
+        }
+        else if (array[i] > pivot)
+        {
+            // Swap with gt and move gt pointer
+            size_t temp = array[i];
+            array[i] = array[gt];
+            array[gt] = temp;
+            gt--;
+        }
+        else
+        {
+            // Equal to pivot, just move i
+            i++;
+        }
+    }
+
+    // Recursively sort the "less than" and "greater than" partitions
+    quickSort_3way(array, firstIndex, lt);
+    quickSort_3way(array, gt + 1, lastIndex);
+}
