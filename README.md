@@ -25,20 +25,20 @@ Option : renoncer à utiliser une IA (copilot ou autre), et ne faire que 3 tric 
 
 ### Générateur de données de test.
 
-- [ ] Génère un fichier d'entiers aléatoires selon une taille donnée en entrée.
+- [x] Génère un fichier d'entiers aléatoires selon une taille donnée en entrée.
 - [ ] Génère des fichiers d'entiers qui correspondent aux meilleurs cas de complexité des algorithmes.
 - [ ] Génère des fichiers d'entiers qui correspondent aux pires cas de complexité des algorithmes.
 
 ### Comparaison des tris et langages
 
 - [ ] Au moins trois tris dans trois langages sont codés et fonctionnels ou 1 tri en C sans IA.
-- [ ] Au moins quatre tris dans quatre langages sont codés et fonctionnels ou 2 tris en C sans IA..
+- [x] Au moins quatre tris dans quatre langages sont codés et fonctionnels ou 2 tris en C sans IA..
 - [ ] Au moins cinq tris dans cinq langages sont codé et fonctionnel ou 3 tris en C sans IA..
 - [ ] Les calculs de complexité sont correctement effectués.
 
 ### Mesures de complexité
 
-- [ ] Au moins trois tris ont une version qui compte le nombre d'opérations élémentaires
+- [x] Au moins trois tris ont une version qui compte le nombre d'opérations élémentaires
 - [ ] Au moins trois tris ont une visualition graphique du nombre d'opérations élémentaires
 - [ ] Pour au moins trois tris, il y a une visualisation de la convergence quadratique (~n^2) ou linéarithmique (~nLog(n))
 

@@ -1,0 +1,4 @@
+/mnt/c/Users/FX506/Documents/iut/p41-husser/p41-hieber-husser/obj/Debug/net8.0/p41-hieber-husser.GeneratedMSBuildEditorConfig.editorconfig
+/mnt/c/Users/FX506/Documents/iut/p41-husser/p41-hieber-husser/obj/Debug/net8.0/p41-hieber-husser.AssemblyInfoInputs.cache
+/mnt/c/Users/FX506/Documents/iut/p41-husser/p41-hieber-husser/obj/Debug/net8.0/p41-hieber-husser.AssemblyInfo.cs
+/mnt/c/Users/FX506/Documents/iut/p41-husser/p41-hieber-husser/obj/Debug/net8.0/p41-hieber-husser.csproj.CoreCompileInputs.cache

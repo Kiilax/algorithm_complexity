@@ -4,20 +4,21 @@ import csv
 def generate_graph():
     sizes = []
     times = []
-    with open('mesures.csv', mode='r') as file:
+    with open('mesures_py.csv', mode='r') as file:
         reader = csv.reader(file)
-        next(reader)  # Skip header
+        next(reader)  # Ignorer l'en-tête
         for row in reader:
-            sizes.append(int(row[0]))
-            times.append(float(row[1]))
+            sizes.append(int(row[2]))  # Colonne "size"
+            times.append(float(row[1]))  # Colonne "time"
 
-    plt.plot(sizes, times, marker='o')
+    plt.scatter(sizes, times, c='blue', label='Temps d\'exécution')
     plt.title('Complexité du tri rapide')
     plt.xlabel('Taille du tableau')
     plt.ylabel('Temps (s)')
     plt.grid(True)
-    plt.savefig('complexite_trirapide.png')
-    # plt.show()  # Commented out to avoid warning
+    plt.legend()
+    plt.savefig('complexite_trirapide.png')  # Sauvegarder le graphique en PNG
+    # plt.show()  # Afficher le graphique
 
 if __name__ == "__main__":
     generate_graph()
