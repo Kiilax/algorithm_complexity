@@ -41,9 +41,19 @@ bool test_algo(const char *algo, const char *order, size_t size)
 int main()
 {
     const char *algorithms[] = {"i", "q", "m"};
-    for (size_t i = 0; i < sizeof(algorithms) / sizeof(algorithms[0]); i++)
+    const char *orders[] = {"random", "sorted", "constant", "reverse"};
+    for (size_t i = 0; i < 3; i++)
     {
-        test_algo(algorithms[i], "random", 1000);
+        for (size_t j = 0; j < 4; j++)
+        {
+            size_t size = 10000;
+            printf("Testing %s sort with %s order...\n", algorithms[i], orders[j]);
+            if (!test_algo(algorithms[i], orders[j], size))
+            {
+                printf("Test failed for %s sort with %s order\n", algorithms[i], orders[j]);
+                return 1;
+            }
+        }
     }
     return 0;
 }

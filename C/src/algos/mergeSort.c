@@ -92,23 +92,30 @@ void merge_count(size_t *array, size_t firstIndex, size_t middleIndex, size_t la
     size_t indexL = 0, indexR = 0, i = firstIndex;
     while (indexL < nbElementsL && indexR < nbElementsR)
     {
-        if (compare(tabL[indexL], tabR[indexR], &counter->compareCount))
+        size_t leftValue = readArray(tabL, indexL, &counter->readCount);
+        size_t rightValue = readArray(tabR, indexR, &counter->readCount);
+
+        if (compare(leftValue, rightValue, &counter->compareCount))
         {
-            writeArray(array, tabL[indexL++], i++, &counter->writeCount);
+            writeArray(array, leftValue, i++, &counter->writeCount);
+            indexL++;
         }
         else
         {
-            writeArray(array, tabR[indexR++], i++, &counter->writeCount);
+            writeArray(array, rightValue, i++, &counter->writeCount);
+            indexR++;
         }
     }
 
     while (indexL < nbElementsL)
     {
-        writeArray(array, tabL[indexL++], i++, &counter->writeCount);
+        size_t leftValue = readArray(tabL, indexL++, &counter->readCount);
+        writeArray(array, leftValue, i++, &counter->writeCount);
     }
     while (indexR < nbElementsR)
     {
-        writeArray(array, tabR[indexR++], i++, &counter->writeCount);
+        size_t rightValue = readArray(tabR, indexR++, &counter->readCount);
+        writeArray(array, rightValue, i++, &counter->writeCount);
     }
 
     free(tabL);

@@ -1,6 +1,17 @@
 #include "std.h"
 #include "utils.h"
 
+void shuffle(size_t *array, size_t size)
+{
+    for (size_t i = 0; i < size; i++)
+    {
+        size_t j = rand() % size;
+        size_t temp = array[i];
+        array[i] = array[j];
+        array[j] = temp;
+    }
+}
+
 // COMPLEXITY UTILS
 
 size_t readArray(size_t *array, size_t index, size_t *readCount)
@@ -21,11 +32,11 @@ bool compare(size_t lowestValue, size_t highestValue, size_t *compareCount)
     return lowestValue < highestValue;
 }
 
-void resetCounters(size_t *readCount, size_t *writeCount, size_t *compareCount)
+void resetCounters(OperationCounts *counter)
 {
-    *readCount = 0;
-    *writeCount = 0;
-    *compareCount = 0;
+    counter->readCount = 0;
+    counter->writeCount = 0;
+    counter->compareCount = 0;
 }
 
 // ARRAY GENERATORS

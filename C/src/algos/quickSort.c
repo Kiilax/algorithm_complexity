@@ -2,6 +2,7 @@
 
 void quick_sort(size_t *array, size_t size)
 {
+    shuffle(array, size);
     quickSort(array, 0, size);
 }
 
@@ -41,6 +42,7 @@ size_t partition(size_t *array, size_t firstIndex, size_t lastIndex)
 
 void quick_sort_count(size_t *array, size_t size, OperationCounts *counter)
 {
+    shuffle(array, size);
     quickSort_count(array, 0, size, counter);
 }
 

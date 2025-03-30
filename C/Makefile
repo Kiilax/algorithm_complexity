@@ -4,8 +4,8 @@ CFLAGS = -Wall -Wextra -g -I./src/headers
 
 # Directories
 SRC_DIR = src
-BUILD_DIR = src/build
-BIN_DIR = src/bin
+BUILD_DIR = build
+BIN_DIR = bin
 ALGOS_DIR = src/algos
 HEADERS_DIR = src/headers
 
@@ -42,7 +42,7 @@ $(BIN_DIR)/test: $(TEST_OBJ) $(UTILS_OBJ) $(ALGO_OBJS)
 $(BIN_DIR)/main_complexity: $(COMPLEXITY_OBJ) $(UTILS_OBJ) $(ALGO_OBJS)
 	$(CC) $(CFLAGS) $^ -o $@
 
-# Pattern rule for object files in build directory
+# Pattern rule for source files
 $(BUILD_DIR)/%.o: $(SRC_DIR)/%.c $(HEADERS_DIR)/*.h
 	$(CC) $(CFLAGS) -c $< -o $@
 
