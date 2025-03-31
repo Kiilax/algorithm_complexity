@@ -1,67 +1,104 @@
 using System;
+using System.Diagnostics;
 
 class Program
 {
+    static int Read = 0, Write = 0, Compare = 0;
+
     static void Main(string[] args)
     {
-        int[] array = { 38, 27, 43, 3, 9, 82, 10 };
+        // Lire le tableau d'entrée à partir de stdin
+        string input = Console.ReadLine();
+        Console.WriteLine($"Input read: {input}"); // Ajout d'un log pour vérifier l'entrée
+
+        int[] array = Array.ConvertAll(input.Split(), int.Parse);
+
+        // Afficher le tableau avant le tri
+        Console.WriteLine($"Array before sorting: {string.Join(" ", array)}");
+
+        // Réinitialiser les compteurs
+        ResetCounters();
+
+        // Mesurer le temps d'exécution
+        var stopwatch = Stopwatch.StartNew();
         MergeSort(array, 0, array.Length - 1);
-        Console.WriteLine(string.Join(" ", array));
+        stopwatch.Stop();
+
+        // Afficher le tableau trié et les métriques
+        Console.WriteLine($"{string.Join(" ", array)},{stopwatch.Elapsed.TotalSeconds:F10},{Read},{Write},{Compare}");
     }
 
     static void MergeSort(int[] array, int left, int right)
     {
         if (left < right)
         {
-            int middle = (left + right) / 2;
-            MergeSort(array, left, middle);
-            MergeSort(array, middle + 1, right);
-            Merge(array, left, middle, right);
+            int mid = left + (right - left) / 2;
+
+            MergeSort(array, left, mid);
+            MergeSort(array, mid + 1, right);
+            Merge(array, left, mid, right);
         }
     }
 
-    static void Merge(int[] array, int left, int middle, int right)
+    static void Merge(int[] array, int left, int mid, int right)
     {
-        int n1 = middle - left + 1;
-        int n2 = right - middle;
+        int n1 = mid - left + 1;
+        int n2 = right - mid;
 
-        int[] leftArray = new int[n1];
-        int[] rightArray = new int[n2];
+        int[] L = new int[n1];
+        int[] R = new int[n2];
 
         for (int i = 0; i < n1; i++)
-            leftArray[i] = array[left + i];
-        for (int j = 0; j < n2; j++)
-            rightArray[j] = array[middle + 1 + j];
-
-        int iIndex = 0, jIndex = 0, kIndex = left;
-
-        while (iIndex < n1 && jIndex < n2)
         {
-            if (leftArray[iIndex] <= rightArray[jIndex])
+            L[i] = array[left + i];
+            Read++;
+        }
+        for (int j = 0; j < n2; j++)
+        {
+            R[j] = array[mid + 1 + j];
+            Read++;
+        }
+
+        int k = left, iL = 0, iR = 0;
+
+        while (iL < n1 && iR < n2)
+        {
+            Compare++;
+            if (L[iL] <= R[iR])
             {
-                array[kIndex] = leftArray[iIndex];
-                iIndex++;
+                array[k] = L[iL];
+                iL++;
             }
             else
             {
-                array[kIndex] = rightArray[jIndex];
-                jIndex++;
+                array[k] = R[iR];
+                iR++;
             }
-            kIndex++;
+            Write++;
+            k++;
         }
 
-        while (iIndex < n1)
+        while (iL < n1)
         {
-            array[kIndex] = leftArray[iIndex];
-            iIndex++;
-            kIndex++;
+            array[k] = L[iL];
+            iL++;
+            k++;
+            Write++;
         }
 
-        while (jIndex < n2)
+        while (iR < n2)
         {
-            array[kIndex] = rightArray[jIndex];
-            jIndex++;
-            kIndex++;
+            array[k] = R[iR];
+            iR++;
+            k++;
+            Write++;
         }
+    }
+
+    static void ResetCounters()
+    {
+        Read = 0;
+        Write = 0;
+        Compare = 0;
     }
 }

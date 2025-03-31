@@ -193,7 +193,7 @@ generate_performance_plots <- function(lang) {
 
 # Generate the combined plot
 # generate_combined_plot()
-langs <- c("c","typescript")
+langs <- c("c","typescript", "csharp", "java")
 for (lang in langs) {
   generate_performance_plots(lang)
 }
