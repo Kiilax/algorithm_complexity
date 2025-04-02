@@ -59,14 +59,14 @@ def run_tests(algo, cmd,lang):
 
 def main():
     commands ={
-        # "typescript" : "node ./typescript/src/index.js",
+        "typescript" : "node ./typescript/src/index.js",
         "c" : "./C/bin/main",
     }
     algorithms = {
         'm': 'merge_sort',
-        # 'i': 'insertion_sort',
-        # 'q': 'quick_sort',
-        # 't': 'quick_sort3way',
+        'i': 'insertion_sort',
+        'q': 'quick_sort3way',
+        # 's': 'quick_sort',
     }
     
     for lang, cmd in commands.items():

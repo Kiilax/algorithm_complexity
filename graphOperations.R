@@ -195,14 +195,14 @@ compare_t_and_q <- function() {
   library(patchwork)
   
   # Read data files
-  t_data <- read.csv("./mesures/c/t.csv") %>% mutate(Algorithm = "New Algorithm (t)")
-  q_data <- read.csv("./mesures/c/q.csv") %>% mutate(Algorithm = "QuickSort (q)")
+  t_data <- read.csv("./mesures/c/s.csv") %>% mutate(Algorithm = "QuickSort (s)")
+  q_data <- read.csv("./mesures/c/q.csv") %>% mutate(Algorithm = "QuickSort3Ways (q)")
   
   # Combine the data
   combined_data <- bind_rows(t_data, q_data)
   
   # Define color palette
-  algo_colors <- c("New Algorithm (t)" = "#E69F00", 
+  algo_colors <- c("QuickSort3Ways (t)" = "#E69F00", 
                    "QuickSort (q)" = "#56B4E9")
   
   # Create comparison plots
@@ -253,8 +253,8 @@ compare_t_and_q <- function() {
 # generate_plot("./mesures/complexity/insertionSort_operations_random.csv", "Nb d'opérations du tri par insertion (tableaux constants)", "graphs/insertionSort_operations_random.pdf")
 
 # Generate the combined plot
-# generate_combined_plot()
-langs <- c("c")
+generate_combined_plot()
+langs <- c("c", "typescript")
 for (lang in langs) {
   generate_performance_plots(lang)
 }
