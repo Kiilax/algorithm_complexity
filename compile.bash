@@ -4,7 +4,7 @@
 cd C
 make clean
 make all
-cd..
+cd ..
 
 cd typescript/src
 npx tsc

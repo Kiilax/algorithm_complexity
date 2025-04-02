@@ -1,6 +1,5 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = generateArray;
 function generateRandomArray(size) {
     return Array.from({ length: size }, () => Math.floor(Math.random() * size));
 }
@@ -27,3 +26,4 @@ function generateArray(size, order) {
             return [];
     }
 }
+exports.default = generateArray;

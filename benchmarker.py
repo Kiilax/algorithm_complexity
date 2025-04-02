@@ -27,7 +27,7 @@ def generate_test_cases(algo):
     if algo == 'i':  # Insertion sort
         sizes = [int(x) for x in range(1000, 100001, (100000-1000)//19)]
     else: 
-        sizes = [int(x) for x in range(100000, 1000001, (1000000-100000)//19)]
+        sizes = [int(x) for x in range(100000, 1000000, (1000000-100000)//19)]
     
     return sizes
 
@@ -59,13 +59,14 @@ def run_tests(algo, cmd,lang):
 
 def main():
     commands ={
-        "typescript" : "node ./typescript/src/index.js",
+        # "typescript" : "node ./typescript/src/index.js",
         "c" : "./C/bin/main",
     }
     algorithms = {
         'm': 'merge_sort',
-        'i': 'insertion_sort',
-        'q': 'quick_sort'
+        # 'i': 'insertion_sort',
+        # 'q': 'quick_sort',
+        # 't': 'quick_sort3way',
     }
     
     for lang, cmd in commands.items():

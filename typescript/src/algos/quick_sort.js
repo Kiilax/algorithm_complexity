@@ -1,10 +1,10 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.default = quickSort;
 function quickSort(array) {
     shuffle(array);
     quickSort3WayRecursive(array, 0, array.length);
 }
+exports.default = quickSort;
 function quickSort3WayRecursive(array, firstIndex, lastIndex) {
     if (firstIndex >= lastIndex) {
         return;

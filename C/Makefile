@@ -1,6 +1,6 @@
 # Compiler and flags
 CC = gcc
-CFLAGS = -Wall -Wextra -g -O3 -I./src/headers
+CFLAGS = -Wall -Wextra -O3 -I./src/headers
 
 # Directories
 SRC_DIR = src

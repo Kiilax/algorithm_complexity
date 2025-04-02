@@ -1,5 +1,5 @@
 #include "../headers/mergeSort.h"
-
+#include "../headers/algos.h"
 void merge_sort(size_t *array, size_t size)
 {
     mergeSort(array, 0, size);

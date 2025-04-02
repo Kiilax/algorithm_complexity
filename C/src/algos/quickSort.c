@@ -95,7 +95,7 @@ void quickSort_3way(size_t *array, size_t firstIndex, size_t lastIndex)
     size_t lt = firstIndex;
     size_t gt = lastIndex - 1;
     size_t i = firstIndex;
-    size_t pivot = array[firstIndex]; // Using first element as pivot
+    size_t pivot = array[firstIndex];
 
     while (i <= gt)
     {
