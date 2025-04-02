@@ -1,23 +1,32 @@
 public class triinsertion {
     public static void main(String[] args) {
-        if (args.length != 3) {
+        if (args.length != 2) {
             System.out.println("Usage: java triinsertion <order> <size>");
             return;
         }
 
         String order = args[0];
-        int size = Integer.parseInt(args[1]);
+        int size;
+        try {
+            size = Integer.parseInt(args[1]);
+        } catch (NumberFormatException e) {
+            System.out.println("Size must be an integer.");
+            return;
+        }
 
-        // Generate the array based on the order
+        // Générer le tableau en fonction de l'ordre
         int[] array = generateArray(order, size);
 
-        // Perform insertion sort
+        // Effectuer le tri par insertion
         insertionSort(array);
 
-        // Print sorted array (optional, for debugging)
-        // System.out.println(Arrays.toString(array));
+        // Afficher le tableau trié (optionnel)
+        System.out.println("Sorted array: " + java.util.Arrays.toString(array));
     }
 
+    /**
+     * Génère un tableau en fonction de l'ordre spécifié.
+     */
     private static int[] generateArray(String order, int size) {
         int[] array = new int[size];
         switch (order) {
@@ -32,7 +41,8 @@ public class triinsertion {
                 for (int i = 0; i < size; i++) array[i] = rand.nextInt(size);
                 break;
             case "constant":
-                for (int i = 0; i < size; i++) array[i] = 1;
+                int value = 1;
+                for (int i = 0; i < size; i++) array[i] = value;
                 break;
             default:
                 throw new IllegalArgumentException("Unknown order: " + order);
@@ -40,14 +50,19 @@ public class triinsertion {
         return array;
     }
 
+    /**
+     * Implémente le tri par insertion.
+     */
     private static void insertionSort(int[] array) {
         for (int i = 1; i < array.length; i++) {
             int key = array[i];
             int j = i - 1;
+
             while (j >= 0 && array[j] > key) {
                 array[j + 1] = array[j];
                 j--;
             }
+
             array[j + 1] = key;
         }
     }

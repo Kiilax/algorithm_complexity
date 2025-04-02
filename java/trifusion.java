@@ -1,23 +1,32 @@
 public class trifusion {
     public static void main(String[] args) {
-        if (args.length != 3) {
+        if (args.length != 2) {
             System.out.println("Usage: java trifusion <order> <size>");
             return;
         }
 
         String order = args[0];
-        int size = Integer.parseInt(args[1]);
+        int size;
+        try {
+            size = Integer.parseInt(args[1]);
+        } catch (NumberFormatException e) {
+            System.out.println("Size must be an integer.");
+            return;
+        }
 
-        // Generate the array based on the order
+        // Générer le tableau en fonction de l'ordre
         int[] array = generateArray(order, size);
 
-        // Perform merge sort
+        // Effectuer le tri fusion
         mergeSort(array, 0, array.length);
 
-        // Print sorted array (optional, for debugging)
-        // System.out.println(Arrays.toString(array));
+        // Afficher le tableau trié (optionnel)
+        System.out.println("Sorted array: " + java.util.Arrays.toString(array));
     }
 
+    /**
+     * Génère un tableau en fonction de l'ordre spécifié.
+     */
     private static int[] generateArray(String order, int size) {
         int[] array = new int[size];
         switch (order) {
@@ -32,7 +41,8 @@ public class trifusion {
                 for (int i = 0; i < size; i++) array[i] = rand.nextInt(size);
                 break;
             case "constant":
-                for (int i = 0; i < size; i++) array[i] = 1;
+                int value = 1;
+                for (int i = 0; i < size; i++) array[i] = value;
                 break;
             default:
                 throw new IllegalArgumentException("Unknown order: " + order);
@@ -40,6 +50,9 @@ public class trifusion {
         return array;
     }
 
+    /**
+     * Implémente le tri fusion.
+     */
     private static void mergeSort(int[] array, int left, int right) {
         if (right - left <= 1) return;
 
@@ -49,6 +62,9 @@ public class trifusion {
         merge(array, left, mid, right);
     }
 
+    /**
+     * Fusionne deux sous-tableaux triés.
+     */
     private static void merge(int[] array, int left, int mid, int right) {
         int[] temp = new int[right - left];
         int i = left, j = mid, k = 0;
