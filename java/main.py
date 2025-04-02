@@ -22,7 +22,7 @@ def main():
         sys.exit(1)
 
     # Run the corresponding Java class
-    command = f"java -cp . {algo_map[algo]} {order} {size}"
+    command = f"java -cp ./java/ {algo_map[algo]} {order} {size}"
     try:
         subprocess.run(command, shell=True, check=True)
     except subprocess.CalledProcessError as e:

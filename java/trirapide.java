@@ -1,71 +1,69 @@
-import java.util.Random;
-
 public class trirapide {
-
-    static int read = 0;
-    static int write = 0;
-    static int compare = 0;
-
-    public static void quickSort(int[] array, int low, int high) {
-        if (low < high) {
-            int pivotIndex = partition(array, low, high);
-            quickSort(array, low, pivotIndex - 1);
-            quickSort(array, pivotIndex + 1, high);
-        }
-    }
-
-    private static int partition(int[] array, int low, int high) {
-        int pivot = array[high];
-        read++; // Reading pivot
-        int i = low - 1;
-
-        for (int j = low; j < high; j++) {
-            read++; // Reading array[j]
-            compare++; // Comparing array[j] with pivot
-            if (array[j] <= pivot) {
-                i++;
-                swap(array, i, j);
-            }
-        }
-        swap(array, i + 1, high);
-        return i + 1;
-    }
-
-    private static void swap(int[] array, int a, int b) {
-        write += 2; // Writing during swap
-        int temp = array[a];
-        array[a] = array[b];
-        array[b] = temp;
-    }
-
     public static void main(String[] args) {
-        if (args.length != 1) {
-            System.out.println("Please provide the array size as a command-line argument.");
+        if (args.length != 2) {
+            System.out.println("Usage: java trirapide <order> <size>");
             return;
         }
 
-        int size = Integer.parseInt(args[0]);
-        Random rand = new Random();
-        int[] array = new int[size];
-        for (int i = 0; i < size; i++) {
-            array[i] = rand.nextInt(size + 1);
-        }
+        String order = args[0];
+        int size = Integer.parseInt(args[1]);
 
-        System.out.println("Original Array:");
-        printArray(array);
+        // Generate the array based on the order
+        int[] array = generateArray(order, size);
 
-        quickSort(array, 0, array.length - 1);
+        // Perform 3-way quick sort
+        quickSort3Way(array, 0, array.length);
 
-        System.out.println("Sorted Array:");
-        printArray(array);
-
-        System.out.println("Reads: " + read + ", Writes: " + write + ", Compares: " + compare);
+        // Print sorted array (optional, for debugging)
+        // System.out.println(Arrays.toString(array));
     }
 
-    private static void printArray(int[] array) {
-        for (int num : array) {
-            System.out.print(num + " ");
+    private static int[] generateArray(String order, int size) {
+        int[] array = new int[size];
+        switch (order) {
+            case "sorted":
+                for (int i = 0; i < size; i++) array[i] = i;
+                break;
+            case "reverse":
+                for (int i = 0; i < size; i++) array[i] = size - i - 1;
+                break;
+            case "random":
+                java.util.Random rand = new java.util.Random();
+                for (int i = 0; i < size; i++) array[i] = rand.nextInt(size);
+                break;
+            case "constant":
+                for (int i = 0; i < size; i++) array[i] = 1;
+                break;
+            default:
+                throw new IllegalArgumentException("Unknown order: " + order);
         }
-        System.out.println();
+        return array;
+    }
+
+    private static void quickSort3Way(int[] array, int low, int high) {
+        if (low >= high) return;
+
+        int pivot = array[low];
+        int lt = low, gt = high - 1;
+        int i = low;
+
+        while (i <= gt) {
+            if (array[i] < pivot) {
+                swap(array, lt++, i++);
+            } else if (array[i] > pivot) {
+                swap(array, i, gt--);
+            } else {
+                i++;
+            }
+        }
+
+        quickSort3Way(array, low, lt);
+        quickSort3Way(array, gt + 1, high);
+    }
+
+    private static void swap(int[] array, int i, int j) {
+        int temp = array[i];
+        array[i] = array[j];
+        array[j] = temp;
     }
 }

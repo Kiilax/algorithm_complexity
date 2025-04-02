@@ -7,14 +7,17 @@ class Program
 
     static void Main(string[] args)
     {
-        // Lire le tableau d'entrée à partir de stdin
-        string input = Console.ReadLine();
-        Console.WriteLine($"Input read: {input}"); // Ajout d'un log pour vérifier l'entrée
+        if (args.Length != 2)
+        {
+            Console.WriteLine("Usage: trifusion.exe <order> <size>");
+            return;
+        }
 
-        int[] array = Array.ConvertAll(input.Split(), int.Parse);
+        string order = args[0];
+        int size = int.Parse(args[1]);
 
-        // Afficher le tableau avant le tri
-        Console.WriteLine($"Array before sorting: {string.Join(" ", array)}");
+        // Générer le tableau en fonction de l'ordre
+        int[] array = GenerateArray(order, size);
 
         // Réinitialiser les compteurs
         ResetCounters();
@@ -24,8 +27,32 @@ class Program
         MergeSort(array, 0, array.Length - 1);
         stopwatch.Stop();
 
-        // Afficher le tableau trié et les métriques
-        Console.WriteLine($"{string.Join(" ", array)},{stopwatch.Elapsed.TotalSeconds:F10},{Read},{Write},{Compare}");
+        // Afficher les métriques
+        Console.WriteLine($"{stopwatch.Elapsed.TotalSeconds:F10},{Read},{Write},{Compare}");
+    }
+
+    static int[] GenerateArray(string order, int size)
+    {
+        int[] array = new int[size];
+        switch (order)
+        {
+            case "sorted":
+                for (int i = 0; i < size; i++) array[i] = i;
+                break;
+            case "reverse":
+                for (int i = 0; i < size; i++) array[i] = size - i - 1;
+                break;
+            case "random":
+                Random rand = new Random();
+                for (int i = 0; i < size; i++) array[i] = rand.Next(size);
+                break;
+            case "constant":
+                for (int i = 0; i < size; i++) array[i] = 1;
+                break;
+            default:
+                throw new ArgumentException("Unknown order type");
+        }
+        return array;
     }
 
     static void MergeSort(int[] array, int left, int right)

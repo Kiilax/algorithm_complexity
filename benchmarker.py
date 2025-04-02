@@ -17,6 +17,7 @@ def time_command(command):
         stdout=subprocess.PIPE, 
         stderr=subprocess.PIPE
     )
+    print("STDERR:", result.stderr.decode("utf-8").strip())
     res = result.stderr.decode("utf-8").strip()
     time_str, mem_str = res.split()
     return float(time_str), int(mem_str)
@@ -59,12 +60,15 @@ def run_tests(algo, cmd,lang):
 
 def main():
     commands ={
-        "typescript" : "node ./typescript/src/index.js",
-        "c" : "./C/bin/main",
+        # "typescript" : "node ./typescript/src/index.js",
+        # "c" : "./C/bin/main",
+        "java" : "python3 ./java/main.py",
+        "csharp" : "python3 ./c#/main.py",
+        # "python" : "python3 ./python/main.py",
     }
     algorithms = {
-        'm': 'merge_sort',
-        'i': 'insertion_sort',
+        # 'm': 'merge_sort',
+        # 'i': 'insertion_sort',
         'q': 'quick_sort3way',
         # 's': 'quick_sort',
     }

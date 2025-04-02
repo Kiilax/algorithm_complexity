@@ -21,8 +21,9 @@ def main():
         print(f"Unknown algorithm: {algo}")
         sys.exit(1)
 
+
     # Run the corresponding C# executable
-    command = f"mono {algo_map[algo]} {order} {size}"
+    command = f"mono ./C#/{algo_map[algo]} {order} {size}"
     try:
         subprocess.run(command, shell=True, check=True)
     except subprocess.CalledProcessError as e:
