@@ -3,6 +3,7 @@
 #include "utils.h"
 
 void quick_sort(size_t *array, size_t size);
+void quick_sort_shuffle(size_t *array, size_t size);
 void quickSort(size_t *array, size_t firstIndex, size_t lastIndex);
 size_t partition(size_t *array, size_t firstIndex, size_t lastIndex);
 

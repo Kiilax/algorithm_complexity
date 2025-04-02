@@ -2,6 +2,11 @@
 
 void quick_sort(size_t *array, size_t size)
 {
+    quickSort(array, 0, size);
+}
+
+void quick_sort_shuffle(size_t *array, size_t size)
+{
     shuffle(array, size);
     quickSort(array, 0, size);
 }
@@ -101,7 +106,6 @@ void quickSort_3way(size_t *array, size_t firstIndex, size_t lastIndex)
     {
         if (array[i] < pivot)
         {
-            // Swap with lt and move both pointers
             size_t temp = array[lt];
             array[lt] = array[i];
             array[i] = temp;
@@ -110,7 +114,6 @@ void quickSort_3way(size_t *array, size_t firstIndex, size_t lastIndex)
         }
         else if (array[i] > pivot)
         {
-            // Swap with gt and move gt pointer
             size_t temp = array[i];
             array[i] = array[gt];
             array[gt] = temp;
@@ -118,12 +121,10 @@ void quickSort_3way(size_t *array, size_t firstIndex, size_t lastIndex)
         }
         else
         {
-            // Equal to pivot, just move i
             i++;
         }
     }
 
-    // Recursively sort the "less than" and "greater than" partitions
     quickSort_3way(array, firstIndex, lt);
     quickSort_3way(array, gt + 1, lastIndex);
 }
