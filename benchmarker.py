@@ -5,30 +5,21 @@ from pathlib import Path
 
 orders = ['sorted','random', 'reverse','constant']
 
-import timeit
-
 def time_command(command):
     """
     Function to measure execution time and memory consumption
     :param command: command to execute
     :return: tuple (user_time, memory_kb)
     """
-    # Mesurer le temps d'exécution
-    start_time = timeit.default_timer()
     result = subprocess.run(
-        command,
-        shell=True,
-        stdout=subprocess.PIPE,
+        f"/usr/bin/time -f'%U %M' {command}", 
+        shell=True, 
+        stdout=subprocess.PIPE, 
         stderr=subprocess.PIPE
     )
-    end_time = timeit.default_timer()
-    user_time = end_time - start_time
-
-    # Mesurer la consommation de mémoire (si possible)
-    memory_kb = 0  # Vous devrez peut-être utiliser un outil spécifique pour mesurer la mémoire
-
-    return user_time, memory_kb
-
+    res = result.stderr.decode("utf-8").strip()
+    time_str, mem_str = res.split()
+    return float(time_str), int(mem_str)
 
 def generate_test_cases(algo):
     """Generate test cases with different sizes based on algorithm"""
@@ -40,16 +31,16 @@ def generate_test_cases(algo):
     
     return sizes
 
-def run_tests(algo, cmd, lang):
+def run_tests(algo, cmd,lang):
     """
     Run tests for a specific algorithm and save results to CSV
     :param algo: algorithm to test (i, m, q for insertion, merge, quick)
     """
     sizes = generate_test_cases(algo)
-    output_dir = Path(f"mesures/{lang}")
-    output_dir.mkdir(parents=True, exist_ok=True)  # Crée le répertoire s'il n'existe pas
+    output_dir = Path("mesures")
+    output_dir.mkdir(parents=True, exist_ok=True)
     
-    csv_file = output_dir / f"{algo}.csv"
+    csv_file = output_dir / f"{lang}/{algo}.csv"
     with open(csv_file, 'w', newline='') as f:
         writer = csv.writer(f)
         writer.writerow(['size', 'order', 'time', 'memory'])
@@ -61,9 +52,7 @@ def run_tests(algo, cmd, lang):
                 
                 try:
                     time, memory = time_command(command)
-                    # Formater le temps avec plus de précision (10 décimales)
-                    formatted_time = f"{time:.10f}"
-                    writer.writerow([size, order, formatted_time, memory])
+                    writer.writerow([size, order, time, memory])
                     f.flush() 
                 except Exception as e:
                     print(f"Error running {command}: {e}")
@@ -71,10 +60,7 @@ def run_tests(algo, cmd, lang):
 def main():
     commands ={
         # "typescript" : "node ./typescript/src/index.js",
-        # "c" : "./C/bin/main",
-        "csharp" : "mono ./C#/bin/main.exe",
-        "java" : "java -cp ./java/bin main",
-        # "python" : "python3 ./python/main.py"
+        "c" : "./C/bin/main",
     }
     algorithms = {
         'm': 'merge_sort',
