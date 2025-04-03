@@ -1,20 +1,6 @@
 #include "std.h"
 #include "utils.h"
 
-// Remove static if you need the functions to be visible in other translation units
-_Thread_local uint32_t g_seed;
-
-inline void fast_srand(uint32_t seed)
-{
-    g_seed = seed ? seed : 1;
-}
-
-inline uint32_t fast_rand(void)
-{
-    g_seed = (1664525 * g_seed + 1013904223);
-    return g_seed;
-}
-
 void shuffle(size_t *array, size_t size)
 {
     for (size_t i = 0; i < size; i++)
@@ -59,7 +45,7 @@ void generate_random_array(size_t *array, size_t size)
 {
     for (size_t i = 0; i < size; i++)
     {
-        array[i] = fast_rand() % size;
+        array[i] = rand() % size;
     }
 }
 

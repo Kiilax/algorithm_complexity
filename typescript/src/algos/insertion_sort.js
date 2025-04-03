@@ -1,5 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = insertionSort;
 function insertionSort(array) {
     for (let i = 1; i < array.length; i++) {
         let j = i - 1;
@@ -11,4 +12,3 @@ function insertionSort(array) {
         array[j + 1] = key;
     }
 }
-exports.default = insertionSort;

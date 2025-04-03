@@ -1,9 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = mergeSort;
 function mergeSort(array) {
     mergeSortRecursive(array, 0, array.length);
 }
-exports.default = mergeSort;
 function mergeSortRecursive(array, firstIndex, lastIndex) {
     if (firstIndex >= lastIndex - 1) {
         return;
