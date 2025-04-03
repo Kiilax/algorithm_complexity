@@ -1,78 +1,47 @@
-# tri rapide
+import random
 
-global read
-global write
-global compare
-
-read = 0
-write = 0
-compare = 0
-
-def partitionner(T, premier, dernier,  pivot):
-    T[pivot], T[dernier] = T[dernier], T[pivot] # On place le pivot en dernière position
-    j = premier # On initialise l'indice de la première valeur plus grande que le pivot
-    for i in range(premier, dernier): # On parcourt le tableau
-        read_array()
-        compare_array()
-        if T[i] <= T[dernier]: # Si la valeur est plus petite que le pivot
-            T[i], T[j] = T[j], T[i] # On la place à gauche du pivot
-            write_array()
-            j += 1 # On incrémente l'indice de la première valeur plus grande que le pivot
-    T[j], T[dernier] = T[dernier], T[j] # On replace le pivot à sa place
-    return j # on retourne l'indice du pivot
-    
-
-
-def trirapide(T, premier, dernier):
+def quick_sort_3way(arr, low, high):
     """
-    Tri rapide d'un tableau d'entiers (version itérative)
-    :param T: tableau d'entiers
-    :param premier: indice du premier élément
-    :param dernier: indice du dernier élément
+    Implémente le tri rapide à trois voies avec un pivot aléatoire.
+    :param arr: Liste à trier
+    :param low: Indice de début
+    :param high: Indice de fin
     """
-    assert type(T) == list, "Le tableau doit être une liste"
-    assert type(premier) == int, "L'indice du premier élément doit être un entier"
-    assert type(dernier) == int, "L'indice du dernier élément doit être un entier"
+    if low >= high:
+        return
 
-    # Utilisation d'une pile pour simuler la récursion
-    stack = [(premier, dernier)]
+    # Choisir un pivot aléatoire
+    pivot_index = random.randint(low, high)
+    arr[low], arr[pivot_index] = arr[pivot_index], arr[low]  # Mettre le pivot au début
+    pivot = arr[low]
 
-    while stack:
-        premier, dernier = stack.pop()
-        if premier < dernier:
-            pivot = partitionner(T, premier, dernier, premier)
-            # Ajouter les sous-tableaux à la pile
-            if pivot > premier:
-                stack.append((premier, pivot - 1))
-            if pivot < dernier:
-                stack.append((pivot + 1, dernier))
+    # Partitionnement à trois voies
+    lt = low  # Indice pour les éléments < pivot
+    gt = high  # Indice pour les éléments > pivot
+    i = low + 1  # Indice pour parcourir le tableau
 
+    while i <= gt:
+        if arr[i] < pivot:
+            arr[lt], arr[i] = arr[i], arr[lt]
+            lt += 1
+            i += 1
+        elif arr[i] > pivot:
+            arr[i], arr[gt] = arr[gt], arr[i]
+            gt -= 1
+        else:
+            i += 1
 
+    # Appels récursifs pour les sous-tableaux
+    quick_sort_3way(arr, low, lt - 1)
+    quick_sort_3way(arr, gt + 1, high)
 
-def read_array():
-    """
-    incrémente la variable read à chaque fois que la fonction lit un entier
-    """
-    global read
-    read += 1
+# Exemple d'utilisation
+if __name__ == "__main__":
+    # Générer un tableau aléatoire
+    size = 20
+    arr = [random.randint(0, 100) for _ in range(size)]
+    print("Tableau initial :", arr)
 
-def write_array():
-    """
-    incrémente la variable write à chaque fois que la fonction échange deux entiers
-    """
-    global write
-    write += 1
-
-def compare_array():
-    """
-    incrémente la variable compare à chaque fois que la fonction compare deux entiers
-    """
-    global compare
-    compare += 1
-
-def reset_counters():
-    """Réinitialise les compteurs d'opérations"""
-    global read, write, compare
-    read = 0
-    write = 0
-    compare = 0
+    # Trier le tableau
+    quick_sort_3way(arr, 0, len(arr) - 1)
+    print("Tableau trié :", arr)

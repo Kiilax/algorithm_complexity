@@ -63,11 +63,11 @@ def main():
         # "typescript" : "node ./typescript/src/index.js",
         # "c" : "./C/bin/main",
         # "java" : "python3 ./java/main.py",
-        "csharp" : "python3 ./c#/main.py",
-        # "python" : "python3 ./python/main.py",
+        # "csharp" : "python3 ./c#/main.py",
+        "python" : "python3 ./python/main.py",
     }
     algorithms = {
-        # 'm': 'merge_sort',
+        'm': 'merge_sort',
         'i': 'insertion_sort',
         'q': 'quick_sort3way',
         # 's': 'quick_sort',

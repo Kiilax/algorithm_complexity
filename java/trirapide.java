@@ -8,16 +8,19 @@ public class trirapide {
         String order = args[0];
         int size = Integer.parseInt(args[1]);
 
-        // Generate the array based on the order
+        // Générer le tableau en fonction de l'ordre
         int[] array = generateArray(order, size);
 
-        // Perform 3-way quick sort
-        quickSort3Way(array, 0, array.length);
+        // Effectuer le tri rapide à trois voies
+        quickSort3Way(array, 0, array.length - 1);
 
-        // Print sorted array (optional, for debugging)
-        // System.out.println(Arrays.toString(array));
+        // Afficher le tableau trié (optionnel)
+        System.out.println("Sorted array: " + java.util.Arrays.toString(array));
     }
 
+    /**
+     * Génère un tableau en fonction de l'ordre spécifié.
+     */
     private static int[] generateArray(String order, int size) {
         int[] array = new int[size];
         switch (order) {
@@ -32,7 +35,8 @@ public class trirapide {
                 for (int i = 0; i < size; i++) array[i] = rand.nextInt(size);
                 break;
             case "constant":
-                for (int i = 0; i < size; i++) array[i] = 1;
+                int value = 1;
+                for (int i = 0; i < size; i++) array[i] = value;
                 break;
             default:
                 throw new IllegalArgumentException("Unknown order: " + order);
@@ -40,12 +44,18 @@ public class trirapide {
         return array;
     }
 
+    /**
+     * Implémente le tri rapide à trois voies avec un pivot aléatoire.
+     */
     private static void quickSort3Way(int[] array, int low, int high) {
         if (low >= high) return;
 
+        // Choisir un pivot aléatoire
+        int pivotIndex = low + (int) (Math.random() * (high - low + 1));
+        swap(array, low, pivotIndex); // Mettre le pivot au début
+
         int pivot = array[low];
-        int lt = low, gt = high - 1;
-        int i = low;
+        int lt = low, gt = high, i = low + 1;
 
         while (i <= gt) {
             if (array[i] < pivot) {
@@ -57,10 +67,14 @@ public class trirapide {
             }
         }
 
-        quickSort3Way(array, low, lt);
+        // Appels récursifs pour les sous-tableaux
+        quickSort3Way(array, low, lt - 1);
         quickSort3Way(array, gt + 1, high);
     }
 
+    /**
+     * Échange deux éléments dans un tableau.
+     */
     private static void swap(int[] array, int i, int j) {
         int temp = array[i];
         array[i] = array[j];

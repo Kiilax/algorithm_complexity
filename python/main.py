@@ -1,6 +1,6 @@
 import sys
 from triinsertion import insertion_sort
-from trirapide import trirapide
+from trirapide import quick_sort_3way as trirapide
 from trifusion import sousTriFusion
 
 def generate_array(size, order):
