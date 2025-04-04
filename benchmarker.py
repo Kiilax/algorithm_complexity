@@ -17,7 +17,6 @@ def time_command(command):
         stdout=subprocess.PIPE, 
         stderr=subprocess.PIPE
     )
-    print("STDERR:", result.stderr.decode("utf-8").strip())
     res = result.stderr.decode("utf-8").strip()
     time_str, mem_str = res.split()
     return float(time_str), int(mem_str)
@@ -25,7 +24,7 @@ def time_command(command):
 def generate_test_cases(algo):
     """Generate test cases with different sizes based on algorithm"""
     
-    if algo == 'i':  # Insertion sort
+    if algo == 'i':
         sizes = [int(x) for x in range(1000, 100001, (100000-1000)//19)]
     else: 
         sizes = [int(x) for x in range(100000, 1000000, (1000000-100000)//19)]
@@ -62,15 +61,14 @@ def main():
     commands ={
         # "typescript" : "node ./typescript/src/index.js",
         # "c" : "./C/bin/main",
-        # "java" : "python3 ./java/main.py",
-        # "csharp" : "python3 ./c#/main.py",
+        # "java" : "java -cp java Main",
+        # "csharp" : "mono --gc=sgen -O=all ./csharp/Main.exe",
         "python" : "python3 ./python/main.py",
     }
     algorithms = {
         'm': 'merge_sort',
         'i': 'insertion_sort',
         'q': 'quick_sort3way',
-        # 's': 'quick_sort',
     }
     
     for lang, cmd in commands.items():

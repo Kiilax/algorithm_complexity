@@ -82,8 +82,8 @@ generate_combined_plot <- function() {
   combined_plot <- top_row / p4 + plot_layout(heights = c(1, 1.5))
   
   # Save the combined plot
-  ggsave("graphs/combined_operations_analysis.pdf", combined_plot, 
-         width = 12, height = 9)
+  ggsave("graphs/operations/combined_operations_analysis.png", combined_plot, 
+         width = 12, height = 9, create.dir = TRUE)
   
   print("Combined plot generated successfully!")
 }
@@ -110,7 +110,7 @@ generate_plot <- function(filename, title, output_pdf) {
     theme_minimal()
 
   # Sauvegarder le graphique en PDF
-  ggsave(output_pdf, plot, width = 8, height = 6)
+  ggsave(output_pdf, plot, width = 8, height = 6, bg = "white", create.dir = TRUE)
 }
 
 generate_performance_plots <- function(lang) {
@@ -178,83 +178,23 @@ generate_performance_plots <- function(lang) {
     theme(legend.position = "bottom")
   
   # Save the plot
-  ggsave(paste0("performance_comparison_", lang, ".png"), final_plot, 
-       width = 12, height = 15, dpi = 600)
+  ggsave(paste0("./graphs/complexite/performance_comparison_", lang, ".png"), final_plot, 
+       width = 12, height = 15, dpi = 600, create.dir = TRUE)
   
   print("Performance comparison plot generated successfully!")
 }
 
-compare_t_and_q <- function() {
-  # Load required packages
-  if (!require(ggplot2)) install.packages("ggplot2")
-  if (!require(dplyr)) install.packages("dplyr")
-  if (!require(patchwork)) install.packages("patchwork")
-  
-  library(ggplot2)
-  library(dplyr)
-  library(patchwork)
-  
-  # Read data files
-  t_data <- read.csv("./mesures/c/s.csv") %>% mutate(Algorithm = "QuickSort (s)")
-  q_data <- read.csv("./mesures/c/q.csv") %>% mutate(Algorithm = "QuickSort3Ways (q)")
-  
-  # Combine the data
-  combined_data <- bind_rows(t_data, q_data)
-  
-  # Define color palette
-  algo_colors <- c("QuickSort3Ways (t)" = "#E69F00", 
-                   "QuickSort (q)" = "#56B4E9")
-  
-  # Create comparison plots
-  time_plot <- ggplot(combined_data, aes(x = size, y = time, color = Algorithm)) +
-    geom_point(size = 2, alpha = 0.7) +
-    geom_smooth(se = FALSE, method = "loess", linewidth = 1) +
-    scale_color_manual(values = algo_colors) +
-    labs(title = "Time Performance Comparison",
-         x = "Array Size",
-         y = "Time (seconds)",
-         color = "Algorithm") +
-    facet_wrap(~order, scales = "free_y") +
-    theme_minimal() +
-    theme(legend.position = "bottom")
-  
-  memory_plot <- ggplot(combined_data, aes(x = size, y = memory, color = Algorithm)) +
-    geom_point(size = 2, alpha = 0.7) +
-    geom_smooth(se = FALSE, method = "loess", linewidth = 1) +
-    scale_color_manual(values = algo_colors) +
-    labs(title = "Memory Usage Comparison",
-         x = "Array Size",
-         y = "Memory (KB)",
-         color = "Algorithm") +
-    facet_wrap(~order, scales = "free_y") +
-    theme_minimal() +
-    theme(legend.position = "bottom")
-  
-  # Combine plots vertically
-  combined_plot <- time_plot / memory_plot + 
-    plot_layout(heights = c(1, 1)) &
-    theme(legend.position = "bottom")
-  
-  # Save the plot
-  ggsave("comparison_t_vs_q.png", combined_plot, 
-         width = 10, height = 10, dpi = 300)
-  
-  print("Comparison plot between t.csv and q.csv generated successfully!")
-}
-
-# Run the function
-# compare_t_and_q()
-
-# Run the function
-
 # Générer les graphiques pour les trois types de tableaux
-# generate_plot("./mesures/complexity/quickSort_operations_random.csv", "Nb d'opérations du tri par quick (tableaux constants)", "graphs/quickSort_operations_random.pdf")
-# generate_plot("./mesures/complexity/mergeSort_operations_random.csv", "Nb d'opérations du tri par merge (tableaux constants)", "graphs/mergeSort_operations_random.pdf")
-# generate_plot("./mesures/complexity/insertionSort_operations_random.csv", "Nb d'opérations du tri par insertion (tableaux constants)", "graphs/insertionSort_operations_random.pdf")
+generate_plot("./mesures/complexity/quickSort_operations_random.csv", "Nb d'opérations du tri par quick (tableaux constants)", "graphs/operations/quickSort_operations_random.png")
+generate_plot("./mesures/complexity/mergeSort_operations_random.csv", "Nb d'opérations du tri par merge (tableaux constants)", "graphs/operations/mergeSort_operations_random.png")
+generate_plot("./mesures/complexity/insertionSort_operations_random.csv", "Nb d'opérations du tri par insertion (tableaux constants)", "graphs/operations/insertionSort_operations_random.png")
+
 
 # Generate the combined plot
 generate_combined_plot()
-langs <- c("c", "typescript")
+langs <- c("java", "typescript", "c", "csharp", "python")
 for (lang in langs) {
   generate_performance_plots(lang)
 }
+
+
