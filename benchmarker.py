@@ -59,11 +59,11 @@ def run_tests(algo, cmd,lang):
 
 def main():
     commands ={
-        # "typescript" : "node ./typescript/src/index.js",
-        # "c" : "./C/bin/main",
-        # "java" : "java -cp java Main",
-        # "csharp" : "mono --gc=sgen -O=all ./csharp/Main.exe",
-        "python" : "python3 ./python/main.py",
+        "typescript" : "node ./typescript/src/index.js",
+        "c" : "./C/bin/main",
+        "java" : "java -cp java Main",
+        "csharp" : "mono --gc=sgen -O=all ./csharp/Main.exe",
+        # "python" : "python3 ./python/main.py",
     }
     algorithms = {
         'm': 'merge_sort',

@@ -192,7 +192,7 @@ generate_plot("./mesures/complexity/insertionSort_operations_random.csv", "Nb d'
 
 # Generate the combined plot
 generate_combined_plot()
-langs <- c("java", "typescript", "c", "csharp", "python")
+langs <- c("java", "typescript", "c", "csharp")
 for (lang in langs) {
   generate_performance_plots(lang)
 }

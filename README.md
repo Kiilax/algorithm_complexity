@@ -85,12 +85,15 @@ Option : renoncer à utiliser une IA (copilot ou autre), et ne faire que 3 tric 
 
 ### Générateur de données
 
-[Lien vers le code](lien)
+Commande pour compiler et exécuter les tests :
 
-Utilisation :
-
-```
-Exécutables et paramètres
+```bash
+./compile.bash
+python3 benchmarker.py
+python3 hypothese.py
+Rscript graphOperations.R
+Rscript graphHyp.R
+Rscript langage_comp.R
 ```
 
 ### Comparaison des tris et langages
@@ -103,44 +106,40 @@ Tris :
 
 Langages :
 
--   Compilé : [Lien vers le code (par défaut C)](lien)
--   Compilé/interprété : [Lien vers le code (par défaut C# ou Java)](lien)
--   Interprété : [Lien vers le code (par défaut Python)](lien)
+-   Compilé : [Lien vers le C](./C/src/)
+-   Compilé/interprété :
+    -   [Lien vers Java](./java/)
+    -   [Lien vers le C#](./csharp/)
+    -   [Lien vers typescript](./typescript/src/)
+-   Interprété : [Lien vers Python](./python/)
 
 #### Description du protocole expérimental
 
--   Nombre d'expériences par tri/langage :
--   Plage des paramètres :
--   Méthode de fixation des paramètres :
+-   Nombre d'expériences par tri/langage : ~20
+-   Plage des paramètres : 100 000 - 1 000 000 (sauf pour le tri par insertion qui est de 1 000 - 100 000)
+-   Méthode de fixation des paramètres : aléatoire
 -   Description de la machine de test :
-
-```
-Description de la machine de test
-```
+    -   OS : Linux (WSL)
+    -   Processeur : AMD Radeon RX 7700 XT
+    -   RAM : 16 Go
+    -   Disque dur : SSD 1TB
 
 #### Résultats
 
-```
-Ligne de commande pour produire les résultats
-```
+[Lien vers le fichier de données](./mesures/)
 
-[Lien vers le fichier de données](lien)
+[Lien vers les graphiques](./graphs/)
 
-##### Temps d'exécution
+##### Temps d'exécution & Consommation mémoire
 
-`Unique graphique temps d'exécution`
+![Comparaison des complexités du tri par insertion](./graphs/complexite/i_sort_comparison_89570.png)
 
-Analyse du graphique
-
-##### Consommation mémoire
-
-`Unique graphique mémoire`
-
-Analyse du graphique
+On voit bien que le ce qui est compilé est plus rapide que le compilé/interprété et que l'interprété (python enlevé car tellement grand qu'il écrase les autres courbes).
 
 #### Limites et conclusion de la comparaison des tris et langages
 
-Mettre les résultats pratiques en regard des résultats théoriques.
+Pour la plupart des résultats nous avons obtenu ce à quoi nous nous attendions. Des fois les données sont faussées pour les langages semi-interprétés à cause du garbage collector.
+Evidement que le c expole les autres langages dans nos tests. Il est un langage compilé et il est donc directement converti en langage machine. Le C# et le Java sont des langages semi-interprétés, ils sont compilés en bytecode et ensuite interprétés par la JVM ou le CLR. Ils sont donc plus lents que le C. Le Python est un langage interprété, il est donc plus lent que les autres langages. Il est aussi plus lent que le C# et le Java car il n'est pas typé.
 
 Identifier les limites de l'analyse.
 
@@ -153,22 +152,25 @@ Le nombre d'étoiles indique la difficulté.
 
 _Attention_ : certaines hypothèses peuvent être fausses.
 
--   Le choix du pivot influence les performances du tri rapide (\*)
--   C est plus rapide que Java (\*)
--   Le tri fusion peut être optimisé en terme de vitesse de calcul. (\*\*)
--   Les langages compilés sont plus rapides que les langages interprétés. (\*\*)
--   La nature des données à trier influence les performances des tris (\*\*)
--   Les options du compilateur influencent les performances (\*\*).
 -   Il existe des optimisations du tri rapide pour avoir une complexité optimale sur les tableaux constants et strictement décroissants (\*\*).
--   Le tri rapide est plus complexe mais plus rapide que le tri fusion (\*\*)
--   Le tri fusion peut être optimisé en terme d'allocation mémoire. (\*\*)
--   Les tris génériques (void\*, template...) sont plus lents. (\*\*\*)
--   Détecter la nature des données permet de gagner en temps d'exécution (\*\*\*)
--   Le tri insertion permet d'optimiser le tri fusion et le ti rapide. (\*\*\*)
--   Python est ralenti par l'absence de typage. (\*\*\*)
 
 #### Description du protocole expérimental
 
+Nous avons chercher quelles étaient les optimisations du tri rapide pour avoir une complexité optimale sur les tableaux constants, croissants et décroissants. Nous savons de base qu'un quick sort est très rapide sur les tableaux à valeurs aléatoires (O(nlogn) pour le temps et O(logn) pour l'espace), mais il est très lent sur les tableaux triés selon le pivot choisi et extremement lent sur les tableaux à valeurs constantes (O(n^2) pour le temps).
+
+Pour les tableaux triès (croissants et décroissants), il y a deux méthodes d'optimisation :
+
+-   Choisir un pivot aléatoire (random pivot) : on choisit un pivot aléatoire dans le tableau à chaque itération. Cela permet de réduire la probabilité d'avoir des partitions déséquilibrées.
+-   Mélanger le tableau avant de le trier (shuffle) : on mélange le tableau avant de le trier ce qui permet aussi de réduire la probabilité d'avoir des partitions déséquilibrées.
+
+Nous avons choisi la deuxième méthode car ces deux méthodes ont les meme chance de produire une complexité temporelle O(nlogn).
+
+Pour les tableaux constants, il y a une optimisation très efficace : la mise en place du 3 way partitioning. Cette méthode consiste à diviser le tableau en trois parties : les éléments inférieurs au pivot, les éléments égaux au pivot et les éléments supérieurs au pivot. Cela permet de réduire le nombre de comparaisons et d'échanges à effectuer ce qui fait qu'un tableau de valeurs toutes identiques fini avec une complexité temporelle O(n) et O(nlogn) pour des valeurs semi-identiques.
+
 #### Résultats
 
+![Comparaison des performances des quicksorts](./graphs/hypothese/quicksort_algorithms_performance.png)
+
 ### Conclusion générale
+
+Pour conclure, la meilleure optimisation possible pour le quicksort est la combinaison d'un mélange du tableau avant de le trier (ou de prendre le pivot aléatoirement) et du 3 way partitioning. Cela permet d'avoir comme pire cas O(nlogn) et un meilleur cas O(n).
